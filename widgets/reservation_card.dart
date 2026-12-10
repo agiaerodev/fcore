@@ -19,6 +19,8 @@ class ReservationData {
     this.startDate,
     required this.agentName,
     required this.agentRole,
+    this.agentIsPrimary = false,
+    this.hasPrimaryConcierge = false,
     this.additionalAgentNames = const [],
     this.agentImageUrl,
     required this.statusLabel,
@@ -36,6 +38,8 @@ class ReservationData {
   final DateTime? startDate;
   final String agentName;
   final String agentRole;
+  final bool agentIsPrimary;
+  final bool hasPrimaryConcierge;
   final List<String> additionalAgentNames;
   final String? agentImageUrl;
   final String statusLabel;
@@ -171,13 +175,15 @@ class ReservationCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            const Icon(
-                              Icons.star,
-                              color: Color(0xFF2292C7),
-                              size: 18,
-                              semanticLabel: 'Primary Concierge',
-                            ),
+                            if (reservation.agentIsPrimary) ...[
+                              const SizedBox(width: 4),
+                              const Icon(
+                                Icons.star,
+                                color: Color(0xFF2292C7),
+                                size: 18,
+                                semanticLabel: 'Primary Concierge',
+                              ),
+                            ],
                           ],
                         ),
                         Text(
@@ -193,7 +199,7 @@ class ReservationCard extends StatelessWidget {
                             index++) ...[
                           const SizedBox(height: 4),
                           Text(
-                            '${conciergeRoleLabel(index + 1)}: ${reservation.additionalAgentNames[index]}',
+                            '${reservation.hasPrimaryConcierge ? conciergeRoleLabel(index + 1) : 'Concierge #${index + 2}'}: ${reservation.additionalAgentNames[index]}',
                             style: const TextStyle(
                               color: Color(0xFF667D97),
                               fontSize: 13,
