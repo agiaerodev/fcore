@@ -28,7 +28,7 @@ GoRouter appRouter(
   redirect: (context, state) => _handleRedirect(state, authProvider),
   onException: _handleRouteException,
   routes: [
-    ...authRoutes,
+    ...authRoutes(),
     ...notificationsRoutes,
     ...onboardingRoutes(onboardingSystemName),
     ...chatRoutes,
