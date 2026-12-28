@@ -69,7 +69,7 @@ class ServiceAddOnToggle extends StatelessWidget {
               Align(
                 alignment: Alignment.center,
                 child: Text(
-                  '\$${double.tryParse(price) ?? 0.0}',
+                  _displayPriceText(price),
                   style: const TextStyle(
                     color: Color(0xFF162F48),
                     fontSize: 14,
@@ -92,6 +92,14 @@ class ServiceAddOnToggle extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  String _displayPriceText(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) return '\$0.0';
+    final numeric = double.tryParse(trimmed);
+    if (numeric != null) return '\$$numeric';
+    return trimmed;
   }
 }
 
