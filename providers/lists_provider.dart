@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../modules/auth/routes/auth_routes.dart';
 import '../models/lists_model.dart';
 import '../services/base_api_service.dart';
 
@@ -34,7 +35,9 @@ class ListsProvider extends ChangeNotifier {
     // Solo cargar lo que falte
     final tasks = <Future>[];
     if (_stations.isEmpty) tasks.add(_fetchStationsInternal());
-    if (_customerStatuses.isEmpty) tasks.add(_fetchCustomerStatusesInternal());
+    if (isPassengerApp() && _customerStatuses.isEmpty) {
+      tasks.add(_fetchCustomerStatusesInternal());
+    }
     if (_flightTypes.isEmpty) tasks.add(_fetchFlightTypesInternal());
     if (_airports.isEmpty) tasks.add(_fetchAirportsInternal());
 
@@ -80,6 +83,7 @@ class ListsProvider extends ChangeNotifier {
   }
 
   Future<void> _fetchCustomerStatusesInternal() async {
+    if (!isPassengerApp()) return;
     try {
       final response = await _apiService
         .index('/reservations/v1/reservation-customer-statuses');
