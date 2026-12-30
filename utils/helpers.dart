@@ -80,7 +80,7 @@ Color parseColor(String? hexColor) {
   }
 }
 
-String formatDate({required String date, String format = 'dd/MM/yyyy'}) {
+String formatDate({required String date, String format = 'MMM d, yyyy'}) {
   try {
     return formatDateTime(date: DateTime.parse(date), format: format);
   } catch (e) {
@@ -88,7 +88,7 @@ String formatDate({required String date, String format = 'dd/MM/yyyy'}) {
   }
 }
 
-String formatDateTime({required DateTime date, String format = 'dd/MM/yyyy'}) {
+String formatDateTime({required DateTime date, String format = 'MMM d, yyyy'}) {
   try {
     return DateFormat(format).format(date);
   } catch (e) {

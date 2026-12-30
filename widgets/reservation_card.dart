@@ -49,7 +49,7 @@ class ReservationData {
   String get formattedDateTime {
     final date = startDate;
     if (date == null) return '--';
-    return '${DateFormat('MMM, dd yyyy').format(date)} - ${DateFormat('hh:mm a').format(date)}';
+    return DateFormat('MMM d, yyyy, HH:mm').format(date);
   }
 }
 
@@ -72,8 +72,8 @@ class ReservationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String avatarUrl = resolveAvatarUrl(
-      displayName: reservation.agentName, 
-      imageUrl: reservation.agentImageUrl
+      displayName: reservation.agentName,
+      imageUrl: reservation.agentImageUrl,
     );
     final travelerCounts = ReservationTravelerCounts(
       passengerCount: reservation.passengerCount,
@@ -194,9 +194,11 @@ class ReservationCard extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                           ),
                         ),
-                        for (var index = 0;
-                            index < reservation.additionalAgentNames.length;
-                            index++) ...[
+                        for (
+                          var index = 0;
+                          index < reservation.additionalAgentNames.length;
+                          index++
+                        ) ...[
                           const SizedBox(height: 4),
                           Text(
                             '${reservation.hasPrimaryConcierge ? conciergeRoleLabel(index + 1) : 'Concierge #${index + 2}'}: ${reservation.additionalAgentNames[index]}',
@@ -223,9 +225,9 @@ class ReservationCard extends StatelessWidget {
     );
   }
 
-  Widget quickActionButton ({
+  Widget quickActionButton({
     required IconData icon,
-    required VoidCallback onTap
+    required VoidCallback onTap,
   }) {
     return AppButton(
       leadingIcon: icon,
