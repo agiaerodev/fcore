@@ -49,6 +49,7 @@ bool isNetworkOrServerUnavailableError(Object error) {
     return status >= 500 || status == 408 || status == 429;
   }
   return message.contains('no internet connection') ||
+      message.contains('token refresh unavailable') ||
       message.contains('timeout') ||
       message.contains('socketexception') ||
       message.contains('failed host lookup') ||
@@ -161,17 +162,6 @@ class ApiClient {
         );
         return;
       }
-      if (result == TokenRefreshResult.unavailable) {
-        // Keep the session: the backend could not be reached.
-        handler.reject(
-          DioException(
-            requestOptions: options,
-            type: DioExceptionType.connectionError,
-            message: 'No internet connection',
-          ),
-        );
-        return;
-      }
       token = await getToken();
     }
 
@@ -209,12 +199,11 @@ class ApiClient {
         return handler.reject(_identityChangedError(requestOptions));
       }
       if (refreshResult == TokenRefreshResult.unavailable) {
-        // The refresh endpoint is unreachable; don't destroy the session.
+        // The refresh endpoint is unavailable; don't destroy the session.
         return handler.reject(
           DioException(
             requestOptions: requestOptions,
-            type: DioExceptionType.connectionError,
-            message: 'No internet connection',
+            message: 'Token refresh unavailable',
           ),
         );
       }
