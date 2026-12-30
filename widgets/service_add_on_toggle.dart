@@ -33,42 +33,39 @@ class ServiceAddOnToggle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        IntrinsicHeight(
-          child: Row(
-            spacing: 10,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (icon != null)
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: FaIcon(icon, color: Color(0xFF2292C7)),
-                ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        color: Color(0xFF162F48),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 360;
+
+            final titleSection = Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Color(0xFF162F48),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
                     ),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: Color(0xFF40556C),
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                      ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: Color(0xFF40556C),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Align(
-                alignment: Alignment.center,
-                child: Text(
+            );
+
+            final priceAndSwitch = Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
                   _displayPriceText(price),
                   style: const TextStyle(
                     color: Color(0xFF162F48),
@@ -76,10 +73,50 @@ class ServiceAddOnToggle extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+                const SizedBox(width: 8),
+                AppSwitch(value: isActive, onChanged: onChange),
+              ],
+            );
+
+            if (compact) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (icon != null) ...[
+                        FaIcon(icon, color: const Color(0xFF2292C7)),
+                        const SizedBox(width: 10),
+                      ],
+                      titleSection,
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: priceAndSwitch,
+                  ),
+                ],
+              );
+            }
+
+            return IntrinsicHeight(
+              child: Row(
+                spacing: 10,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (icon != null)
+                    Align(
+                      alignment: Alignment.topCenter,
+                      child: FaIcon(icon, color: const Color(0xFF2292C7)),
+                    ),
+                  titleSection,
+                  priceAndSwitch,
+                ],
               ),
-              AppSwitch(value: isActive, onChanged: onChange),
-            ],
-          ),
+            );
+          },
         ),
         if (requiresQuantity && isActive) ...[
           const SizedBox(height: 16),
@@ -141,7 +178,9 @@ class _QuantitySelector extends StatelessWidget {
               ),
               AppButton(
                 leadingIcon: Icons.remove_circle_outline,
-                foregroundColor: quantity == 1 ? Color.fromARGB(255, 171, 171, 171) : Color(0xFF40556C),
+                foregroundColor: quantity == 1
+                    ? Color.fromARGB(255, 171, 171, 171)
+                    : Color(0xFF40556C),
                 width: 30,
                 height: 30,
                 variant: AppButtonVariant.filledLight,
@@ -189,10 +228,7 @@ class _QuantitySelector extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
               label,
-              style: const TextStyle(
-                color: Color(0xFF40556C),
-                fontSize: 13,
-              ),
+              style: const TextStyle(color: Color(0xFF40556C), fontSize: 13),
             ),
           ),
         ),
